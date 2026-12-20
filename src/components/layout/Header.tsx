@@ -207,7 +207,7 @@ export function Header() {
         </SheetContent>
       </DialogPrimitive.Root>
       <Dialog open={help} onOpenChange={setHelp}>
-        <DialogContent title="Demo guide" description="Suggested end-to-end walkthrough of the control tower.">
+        <DialogContent title="Demo guide" description="Suggested end-to-end walkthrough of Praman.">
           <ol className="list-decimal space-y-1.5 px-9 py-4 text-sm">
             <li>Overview → click the <b>PF Compliance</b> KPI.</li>
             <li>PF page lists 1,598 employees with exceptions.</li>

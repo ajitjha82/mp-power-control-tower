@@ -164,7 +164,7 @@ export function DataTable<T>({
         })
         .join(','),
     )
-    const csv = ['# MP Power Control Tower — DEMO DATA (fictional). Sensitive identifiers masked.', header.join(','), ...lines].join('\n')
+    const csv = ['# Praman (MP Power Workforce Control Tower) — DEMO DATA (fictional). Sensitive identifiers masked.', header.join(','), ...lines].join('\n')
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
     const a = document.createElement('a')
     a.href = url

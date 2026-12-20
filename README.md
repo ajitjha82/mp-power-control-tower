@@ -1,4 +1,6 @@
-# MP Power — Outsourced Workforce, Attendance & Statutory Compliance Digital Control Tower
+# Praman — MP Power Outsourced Workforce, Attendance & Statutory Compliance Digital Control Tower
+
+*Praman* (प्रमाण, "proof / evidence") is the product name of this control tower prototype.
 
 Interactive enterprise prototype (React + TypeScript) covering ~60,000 outsourced personnel across
 vendors, contracts, regions, circles, divisions and locations — with drill-down traceability from
