@@ -280,7 +280,7 @@ export function exceptionTimeline(e: ComplianceException): TimelineEvent[] {
     ['System reconciliation', 'Reconciliation engine', 'System', 'Employee-level comparison of expected vs reported values.'],
     ['Exception raised', 'Reconciliation engine', 'System', e.description],
     ['Vendor response', `${vendor} compliance desk`, 'Vendor User', vendorResponse(e)],
-    ['MP Power review', e.owner, e.ownerRole, 'Reviewing vendor response and evidence against employee-level record.'],
+    ['PRAMAN review', e.owner, e.ownerRole, 'Reviewing vendor response and evidence against employee-level record.'],
     ['Resolution', '—', 'Competent officer', 'Close with evidence, or escalate / recover through invoice adjustment.'],
   ]
   return steps.map(([title, actor, role, detail], k) => {
@@ -303,7 +303,7 @@ function vendorResponse(e: ComplianceException) {
   switch (e.type) {
     case 'Contribution Not Found': return 'Vendor states contribution was paid via supplementary ECR; supplementary ECR and TRRN uploaded for verification.'
     case 'Short Contribution': return 'Vendor attributes shortfall to arrears posting; differential to be paid with next ECR.'
-    case 'Wage Mismatch': return 'Vendor claims allowances excluded per their interpretation; MP Power wage computation under review.'
+    case 'Wage Mismatch': return 'Vendor claims allowances excluded per their interpretation; PRAMAN wage computation under review.'
     default: return 'Vendor submitted clarification and supporting documents.'
   }
 }

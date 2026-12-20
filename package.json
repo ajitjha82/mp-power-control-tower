@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Praman – MP Power Outsourced Workforce, Attendance & Statutory Compliance Digital Control Tower (interactive prototype, fictional demo data)",
+  "description": "PRAMAN – Outsourced Workforce, Attendance & Statutory Compliance Digital Control Tower (interactive prototype, fictional demo data)",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

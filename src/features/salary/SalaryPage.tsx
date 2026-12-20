@@ -176,7 +176,7 @@ export default function SalaryPage() {
           <Link to="/invoices" className="font-medium underline underline-offset-2">
             vendor invoice payment
           </Link>{' '}
-          (MP Power → vendor). Unpaid or short-paid salary blocks invoice approval at the salary gate.
+          (PRAMAN → vendor). Unpaid or short-paid salary blocks invoice approval at the salary gate.
         </p>
       </div>
 

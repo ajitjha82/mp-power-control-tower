@@ -17,7 +17,7 @@ export function nextLevel(f: GlobalFilters): Dim {
 
 export function OrgBreadcrumb() {
   const { applied, patch } = useFilters()
-  const crumbs: Array<{ label: string; onClick: () => void }> = [{ label: 'MP Power', onClick: () => patch({ regions: [], circles: [], divisions: [], locations: [] }) }]
+  const crumbs: Array<{ label: string; onClick: () => void }> = [{ label: 'PRAMAN', onClick: () => patch({ regions: [], circles: [], divisions: [], locations: [] }) }]
   if (applied.regions.length === 1) crumbs.push({ label: regionById.get(applied.regions[0]!)!.name, onClick: () => patch({ circles: [], divisions: [], locations: [] }) })
   if (applied.circles.length === 1) crumbs.push({ label: circleById.get(applied.circles[0]!)!.name, onClick: () => patch({ divisions: [], locations: [] }) })
   if (applied.divisions.length === 1) crumbs.push({ label: divisionById.get(applied.divisions[0]!)!.name, onClick: () => patch({ locations: [] }) })

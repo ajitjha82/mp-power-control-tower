@@ -60,7 +60,7 @@ function useHierarchy(filters: GlobalFilters) {
       patch({ regions: [d.regionId], circles: [d.circleId], divisions: [id], locations: [] })
     }
 
-    const crumbs: Crumb[] = [{ key: 'root', label: 'MP Power', onClick: anySelected ? toRoot : null }]
+    const crumbs: Crumb[] = [{ key: 'root', label: 'PRAMAN', onClick: anySelected ? toRoot : null }]
     if (reg) crumbs.push({ key: reg.id, label: reg.name, onClick: level === 'circle' && !filters.circles.length && !filters.divisions.length && !filters.locations.length ? null : () => toRegion(reg.id) })
     if (cir) crumbs.push({ key: cir.id, label: cir.name, onClick: level === 'division' && !filters.divisions.length && !filters.locations.length ? null : () => toCircle(cir.id) })
     if (div) crumbs.push({ key: div.id, label: div.name, onClick: loc ? () => toDivision(div.id) : null })

@@ -14,8 +14,8 @@ export function Brand({ collapsed }: { collapsed?: boolean }) {
       </div>
       {!collapsed && (
         <div className="min-w-0 leading-tight">
-          <div className="truncate text-sm font-semibold text-white">Praman</div>
-          <div className="truncate text-2xs uppercase tracking-[0.06em] text-sidebar-muted">MP Power · Control Tower</div>
+          <div className="truncate text-sm font-semibold text-white">PRAMAN</div>
+          <div className="truncate text-2xs uppercase tracking-[0.03em] text-sidebar-muted">Workforce Control Tower</div>
         </div>
       )}
     </div>

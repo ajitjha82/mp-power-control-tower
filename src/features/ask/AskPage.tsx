@@ -293,7 +293,7 @@ export default function AskPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        title="Ask Praman Intelligence"
+        title="Ask PRAMAN Intelligence"
         subtitle="Conversational BI prototype. Questions are matched to predefined analyses over the scoped demo data — no language model, and answers respect your global filters and role scope."
         actions={
           turns.length > 0 ? (

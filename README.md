@@ -1,6 +1,6 @@
-# Praman — MP Power Outsourced Workforce, Attendance & Statutory Compliance Digital Control Tower
+# PRAMAN — Outsourced Workforce, Attendance & Statutory Compliance Digital Control Tower
 
-*Praman* (प्रमाण, "proof / evidence") is the product name of this control tower prototype.
+*PRAMAN* (प्रमाण, "proof / evidence") is the product name of this control tower prototype.
 
 Interactive enterprise prototype (React + TypeScript) covering ~60,000 outsourced personnel across
 vendors, contracts, regions, circles, divisions and locations — with drill-down traceability from
@@ -76,7 +76,7 @@ src/
    ("PF exceptions unresolved for 17 employees").
 8. **View 17 employees** → PF table filtered to exactly those 17.
 9. Open the exception (**EXC-PF-10234**) → timeline shows the vendor response and the
-   MP Power review in progress.
+   PRAMAN review in progress.
 
 The header **?** button shows this script in-app.
 

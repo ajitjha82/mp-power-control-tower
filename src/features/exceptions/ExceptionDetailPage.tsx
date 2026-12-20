@@ -70,7 +70,7 @@ export default function ExceptionDetailPage() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-3">
-        <Section title="Resolution timeline" description="Vendor submission → reconciliation → exception → vendor response → MP Power review → resolution" className="xl:col-span-2">
+        <Section title="Resolution timeline" description="Vendor submission → reconciliation → exception → vendor response → PRAMAN review → resolution" className="xl:col-span-2">
           <Timeline events={timeline} />
         </Section>
         <div className="space-y-4">

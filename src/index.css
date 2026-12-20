@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /*
- * Design tokens — MP Power control-room visual system.
+ * Design tokens — PRAMAN control-room visual system.
  * All colours are HSL triplets consumed via hsl(var(--token)).
  * Charts use --chart-1..8 so they re-theme automatically.
  */
