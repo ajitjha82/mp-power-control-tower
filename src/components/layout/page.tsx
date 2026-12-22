@@ -11,7 +11,8 @@ export function PageHeader({ title, subtitle, actions, eyebrow, demo = true }: {
       <div className="min-w-0">
         {eyebrow && <div className="eyebrow mb-1">{eyebrow}</div>}
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-xl font-semibold tracking-tight md:text-[1.375rem]">{title}</h1>
+          <span aria-hidden className="h-7 w-1 rounded-sm bg-primary" />
+          <h1 className="text-xl font-bold tracking-tight md:text-2xl">{title}</h1>
           {demo && <DemoTag />}
         </div>
         {subtitle && <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{subtitle}</p>}

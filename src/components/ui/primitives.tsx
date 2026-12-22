@@ -9,9 +9,9 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-sm',
-        outline: 'border border-input bg-card hover:bg-accent hover:text-accent-foreground',
+        default: 'bg-primary text-primary-foreground hover:bg-foreground hover:text-background',
+        secondary: 'bg-secondary text-secondary-foreground hover:bg-foreground hover:text-background',
+        outline: 'border border-input bg-card hover:border-foreground',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
         link: 'text-secondary underline-offset-4 hover:underline px-0 h-auto',
@@ -39,17 +39,17 @@ Button.displayName = 'Button'
 
 // ---------- Card ----------
 export const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...p }, ref) => (
-  <div ref={ref} className={cn('rounded-lg border bg-card text-card-foreground shadow-[0_1px_2px_rgba(15,30,60,0.04)]', className)} {...p} />
+  <div ref={ref} className={cn('rounded-xl border bg-card text-card-foreground', className)} {...p} />
 ))
 Card.displayName = 'Card'
 export const CardHeader = ({ className, ...p }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn('flex items-start justify-between gap-3 border-b px-4 py-3', className)} {...p} />
+  <div className={cn('flex items-start justify-between gap-3 border-b px-5 py-3.5', className)} {...p} />
 )
 export const CardTitle = ({ className, ...p }: React.HTMLAttributes<HTMLHeadingElement>) => <h2 className={cn('section-title', className)} {...p} />
 export const CardDescription = ({ className, ...p }: React.HTMLAttributes<HTMLParagraphElement>) => (
   <p className={cn('mt-0.5 text-xs text-muted-foreground', className)} {...p} />
 )
-export const CardContent = ({ className, ...p }: React.HTMLAttributes<HTMLDivElement>) => <div className={cn('p-4', className)} {...p} />
+export const CardContent = ({ className, ...p }: React.HTMLAttributes<HTMLDivElement>) => <div className={cn('p-5', className)} {...p} />
 
 // ---------- Input ----------
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(({ className, ...p }, ref) => (

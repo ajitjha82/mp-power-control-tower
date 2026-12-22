@@ -171,7 +171,7 @@ function AttendanceAnomalyChart() {
                 <LineChart data={d.data} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
                   <CartesianGrid vertical={false} stroke={C.grid} />
                   <XAxis {...axisProps} dataKey="label" interval={4} />
-                  <YAxis {...axisProps} width={44} domain={['dataMin - 1', 'dataMax + 1']} tickFormatter={(v: number) => `${v.toFixed(0)}%`} />
+                  <YAxis {...axisProps} width={52} domain={['dataMin - 1', 'dataMax + 1']} tickFormatter={(v: number) => `${v.toFixed(0)}%`} />
                   <ReferenceArea y1={lo} y2={hi} fill={C.info} fillOpacity={0.07} />
                   <ReferenceLine y={d.mean} stroke={C.muted} strokeDasharray="4 4" />
                   <Tooltip content={<ChartTooltip fmt={(v) => fmtPct(v, 2)} />} />

@@ -10,6 +10,8 @@ interface UIState {
   sidebarCollapsed: boolean
   simulateErrors: boolean
   readNotifications: string[]
+  paletteOpen: boolean
+  setPaletteOpen: (v: boolean | ((o: boolean) => boolean)) => void
   setRole: (r: Role) => void
   setTheme: (t: ThemePref) => void
   toggleSidebar: () => void
@@ -25,6 +27,8 @@ export const useUI = create<UIState>()(
       sidebarCollapsed: false,
       simulateErrors: false,
       readNotifications: [],
+      paletteOpen: false,
+      setPaletteOpen: (v) => set((s) => ({ paletteOpen: typeof v === 'function' ? v(s.paletteOpen) : v })),
       setRole: (role) => set({ role }),
       setTheme: (theme) => set({ theme }),
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),

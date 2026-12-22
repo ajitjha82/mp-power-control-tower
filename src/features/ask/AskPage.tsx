@@ -340,7 +340,7 @@ export default function AskPage() {
                   <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-info-soft text-info" aria-hidden>
                     <Bot className="size-4" />
                   </span>
-                  <div className="min-w-0 flex-1 rounded-lg border bg-card p-4 shadow-[0_1px_2px_rgba(15,30,60,0.04)]">
+                  <div className="min-w-0 flex-1 rounded-lg border bg-card p-4">
                     {t.state === 'pending' && <AnalysingSkeleton />}
                     {t.state === 'error' && <ErrorState error={t.error} onRetry={() => retry(t)} className="py-6" />}
                     {t.state === 'done' && t.answer && <AnswerCard answer={t.answer} onAsk={ask} />}

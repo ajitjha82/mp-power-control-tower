@@ -27,7 +27,7 @@ export function KpiCard({ label, value, secondary, delta, tone = 'neutral', tool
   const good = delta ? (delta.higherIsBetter ?? true) === up || delta.value === 0 : true
   const body = (
     <>
-      <span aria-hidden className={cn('absolute inset-y-0 left-0 w-[3px] rounded-l-lg', tone === 'neutral' ? 'bg-primary/30' : toneBg[tone])} />
+      <span aria-hidden className={cn('absolute left-0 top-3.5 h-6 w-1 rounded-r-sm', tone === 'neutral' ? 'bg-primary/30' : toneBg[tone])} />
       <div className="flex items-start justify-between gap-2">
         <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           {Icon && <Icon className="size-3.5" aria-hidden />}
@@ -61,7 +61,7 @@ export function KpiCard({ label, value, secondary, delta, tone = 'neutral', tool
     </>
   )
   const cls = cn(
-    'group relative block rounded-lg border bg-card py-3 pl-4 pr-3 text-left shadow-[0_1px_2px_rgba(15,30,60,0.04)] transition-[box-shadow,border-color]',
+    'group relative block rounded-lg border bg-card py-3 pl-4 pr-3 text-left transition-[box-shadow,border-color]',
     (href || onClick) && 'hover:border-secondary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
     className,
   )

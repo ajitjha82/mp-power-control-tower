@@ -163,7 +163,7 @@ export function ReconciliationPage({ kind }: { kind: Kind }) {
       ) : kpis.isError ? (
         <div className="rounded-lg border bg-card"><ErrorState error={kpis.error} onRetry={() => kpis.refetch()} /></div>
       ) : (
-        <KpiGrid className="xl:grid-cols-7">
+        <KpiGrid className="xl:grid-cols-4 2xl:grid-cols-7">
           <KpiCard label={`${label} Applicable`} value={fmtNum(applicable)} secondary={`${fmtNum(s!.workforce - applicable)} not applicable`} tooltip={`Employees to whom ${label} applies under the configured rules (version ${statutoryConfig.version}).`} onClick={() => setStatus('all')} />
           <KpiCard label="Fully Compliant" value={fmtNum(applicable - exCount)} tone={pctTone(pct)} secondary={`${fmtPct(pct)} compliance`} tooltip="Expected and reported contributions reconcile at employee level with verified evidence." onClick={() => { setStatus('compliant'); setException(null) }} />
           <KpiCard label="Contribution Missing" value={fmtNum(byType[0]! + byType[4]!)} tone="destructive" secondary="not found + missing" tooltip="No contribution found, or employee missing from the return." onClick={() => { setStatus('exception'); setException(types[0]!) }} />

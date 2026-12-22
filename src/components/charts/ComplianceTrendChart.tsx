@@ -36,7 +36,7 @@ export function ComplianceTrendChart({ data, height = 240, onSelectMonth, target
       >
         <CartesianGrid vertical={false} />
         <XAxis dataKey="label" {...axisProps} />
-        <YAxis domain={[Math.max(80, min), 100]} tickFormatter={(v: number) => `${v}%`} {...axisProps} width={44} />
+        <YAxis domain={[Math.max(80, min), 100]} tickFormatter={(v: number) => `${v}%`} {...axisProps} width={52} />
         <ReferenceLine y={target} stroke={C.muted} strokeDasharray="4 4" label={{ value: `Target ${target}%`, position: 'insideTopRight', fontSize: 10, fill: C.muted }} />
         <Tooltip content={<TrendTooltip />} />
         <Line type="monotone" dataKey="pfPct" name="PF compliance" stroke={C.c1} strokeWidth={2.25} dot={{ r: 3 }} activeDot={{ r: 5, cursor: onSelectMonth ? 'pointer' : undefined }} />

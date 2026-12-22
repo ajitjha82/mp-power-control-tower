@@ -54,7 +54,7 @@ export default function CompliancePage() {
       />
 
       {s ? (
-        <KpiGrid className="xl:grid-cols-8">
+        <KpiGrid className="xl:grid-cols-4 2xl:grid-cols-8">
           <KpiCard icon={Users} label="Total Employees" value={fmtNum(s.workforce)} href="/workforce" />
           <KpiCard icon={Landmark} label="PF Applicable" value={fmtNum(s.pfApplicable)} href="/pf" />
           <KpiCard label="PF Compliant" value={fmtNum(s.pfCompliant)} tone="success" href="/pf?status=compliant" />

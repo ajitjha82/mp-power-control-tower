@@ -72,7 +72,7 @@ export default function OverviewPage() {
         (() => {
           const s = ov.data.summary
           return (
-            <KpiGrid className="xl:grid-cols-8">
+            <KpiGrid className="xl:grid-cols-4 2xl:grid-cols-8">
               <KpiCard icon={Users} label="Total Outsourced Workforce" value={fmtNum(s.workforce)} secondary={`across ${ov.data.vendorCount} vendors`} tooltip="Personnel on roll for the wage month within the current filter scope." href="/workforce" emphasis />
               <KpiCard icon={Briefcase} label="Sanctioned Manpower" value={fmtNum(s.sanctioned)} secondary={`${fmtNum(s.vacant)} vacant`} tooltip="Sanctioned posts under active contracts (deployed + vacant)." href="/workforce" />
               <KpiCard icon={UserCheck} label="Currently Deployed" value={fmtNum(s.workforce)} secondary={`${fmtPct((s.workforce / Math.max(1, s.sanctioned)) * 100)} of sanctioned`} tooltip="Deployed against sanctioned posts." href="/workforce" />

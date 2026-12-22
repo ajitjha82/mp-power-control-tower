@@ -231,7 +231,7 @@ export default function AttendancePage() {
       ) : kpiQ.isError ? (
         <ErrorState error={kpiQ.error} onRetry={() => kpiQ.refetch()} />
       ) : k ? (
-        <KpiGrid className="xl:grid-cols-8">
+        <KpiGrid className="xl:grid-cols-4 2xl:grid-cols-8">
           <KpiCard label="Present Today" value={fmtNum(k.present)} secondary={`of ${fmtNum(k.workforce)} deployed`} tone="success" tooltip="Deployed employees with a valid attendance punch today." href="/workforce" />
           <KpiCard label="Absent Today" value={fmtNum(k.absent)} secondary="No valid punch" tone={k.absent > 0 ? 'warning' : 'success'} tooltip="Deployed employees without a valid attendance punch today. Click to see missing-attendance exceptions." onClick={() => filterTable({ type: 'Missing attendance' })} />
           <KpiCard label="Attendance %" value={fmtPct(k.attendancePct)} secondary="Present ÷ deployed" tone={attTone(k.attendancePct)} tooltip="Share of deployed employees present today. Click to show all exceptions." onClick={() => filterTable({})} />

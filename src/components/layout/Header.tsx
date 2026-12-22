@@ -8,7 +8,7 @@ import { DEMO_USER, ROLES } from '@/lib/rbac'
 import { useUI, type ThemePref } from '@/store/ui'
 import { useFilters } from '@/store/filters'
 import { CURRENT_MONTH, DATA_AS_OF, WAGE_MONTHS, monthLabel } from '@/data/config'
-import { Button, Kbd, NativeSelect } from '@/components/ui/primitives'
+import { Button, NativeSelect } from '@/components/ui/primitives'
 import {
   Dialog,
   DialogContent,
@@ -51,7 +51,8 @@ export function Header() {
   const navigate = useNavigate()
   const { theme, setTheme, role, setRole } = useUI()
   const { applied, patch } = useFilters()
-  const [paletteOpen, setPaletteOpen] = useState(false)
+  const paletteOpen = useUI((s) => s.paletteOpen)
+  const setPaletteOpen = useUI((s) => s.setPaletteOpen)
   const [notifOpen, setNotifOpen] = useState(false)
   const [drawer, setDrawer] = useState(false)
   const [help, setHelp] = useState(false)
@@ -74,8 +75,8 @@ export function Header() {
   const asOf = new Date(DATA_AS_OF).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
 
   return (
-    <header className="sticky top-0 z-30 border-b bg-card/90 backdrop-blur">
-      <div className="flex h-14 items-center gap-2 px-3 md:px-6">
+    <header className="sticky top-0 z-30 border-b bg-card/95 backdrop-blur lg:rounded-t-xl">
+      <div className="flex h-16 items-center gap-2 px-3 md:px-7">
         <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setDrawer(true)} aria-label="Open navigation">
           <Menu />
         </Button>
@@ -98,19 +99,7 @@ export function Header() {
         <span className="truncate text-sm font-semibold md:hidden">{crumbs[crumbs.length - 1]!.label}</span>
 
         <div className="ml-auto flex items-center gap-1 md:gap-1.5">
-          <button
-            type="button"
-            onClick={() => setPaletteOpen(true)}
-            className="hidden h-8 w-64 items-center gap-2 rounded-md border bg-background px-2.5 text-xs text-muted-foreground hover:bg-accent xl:flex"
-            aria-label="Search (Ctrl+K)"
-          >
-            <Search className="size-3.5" /> Search employee, vendor, invoice…
-            <span className="ml-auto flex gap-0.5">
-              <Kbd>Ctrl</Kbd>
-              <Kbd>K</Kbd>
-            </span>
-          </button>
-          <Button variant="ghost" size="icon-sm" className="xl:hidden" onClick={() => setPaletteOpen(true)} aria-label="Search">
+          <Button variant="ghost" size="icon-sm" className="lg:hidden" onClick={() => setPaletteOpen(true)} aria-label="Search">
             <Search />
           </Button>
           <Button variant="outline" size="sm" className="hidden md:inline-flex" onClick={() => navigate('/ask')}>
@@ -190,7 +179,7 @@ export function Header() {
           </DropdownMenu>
         </div>
       </div>
-      <div className="flex items-center justify-between gap-2 border-t bg-muted/40 px-3 py-1 text-2xs text-muted-foreground md:px-6">
+      <div className="flex items-center justify-between gap-2 border-t bg-muted/40 px-3 py-1 text-2xs text-muted-foreground md:px-7">
         <span>
           Data as of <span className="num font-medium text-foreground">{asOf} IST</span> · Wage month <span className="font-medium text-foreground">{monthLabel(applied.wageMonth)}</span>
         </span>

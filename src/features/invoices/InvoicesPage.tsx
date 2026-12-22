@@ -63,7 +63,7 @@ export default function InvoicesPage() {
     <div className="space-y-5">
       <PageHeader title="Invoice Control" subtitle="Vendor invoices pass a compliance gate (attendance, master, wage, salary, PF, ESI, documents) before approval. Vendor invoice payment is separate from employee salary payment." />
       {k ? (
-        <KpiGrid className="xl:grid-cols-7">
+        <KpiGrid className="xl:grid-cols-4 2xl:grid-cols-7">
           <KpiCard label="Invoices Submitted" value={fmtNum(k.submitted)} secondary="current billing month" onClick={() => pick(null)} />
           <KpiCard label="Under Scrutiny" value={fmtNum(k.underScrutiny)} tone="info" onClick={() => pick('Under Scrutiny')} />
           <KpiCard label="Blocked" value={fmtNum(k.blocked)} tone="destructive" secondary={fmtINR(k.blockedValue, { compact: true })} onClick={() => pick('Blocked')} tooltip="Failed one or more blocking checks of the compliance gate." />

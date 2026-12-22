@@ -125,7 +125,7 @@ export default function Vendor360Page() {
                   <LineChart data={trend.data} margin={{ top: 8, right: 12, left: -8, bottom: 0 }}>
                     <CartesianGrid vertical={false} />
                     <XAxis dataKey="label" {...axisProps} />
-                    <YAxis domain={['dataMin - 1', 100]} tickFormatter={(v: number) => `${Math.round(v)}%`} {...axisProps} width={44} />
+                    <YAxis domain={['dataMin - 1', 100]} tickFormatter={(v: number) => `${Math.round(v)}%`} {...axisProps} width={52} />
                     <Tooltip content={<ChartTooltip fmt={(v) => `${v.toFixed(2)}%`} />} />
                     <RLegend wrapperStyle={{ fontSize: 12 }} />
                     <Line dataKey="pfPct" name="PF" stroke={C.c1} strokeWidth={2} dot={false} />

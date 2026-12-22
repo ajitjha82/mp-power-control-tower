@@ -22,10 +22,10 @@ export function AppShell() {
         Skip to content
       </a>
       <Sidebar />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col bg-card lg:mr-3 lg:mt-3 lg:rounded-t-xl lg:border lg:border-b-0">
         <Header />
         {showFilters && <GlobalFilterBar />}
-        <main id="main" className="min-w-0 flex-1 px-4 py-5 md:px-6">
+        <main id="main" className="min-w-0 flex-1 px-4 py-6 md:px-7">
           <Suspense
             fallback={
               <div className="space-y-4">

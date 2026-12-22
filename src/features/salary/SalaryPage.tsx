@@ -187,7 +187,7 @@ export default function SalaryPage() {
       ) : sum && sum.workforce === 0 ? (
         <EmptyState title="No employees in the current scope." description="Clear or widen the global filters to see salary assurance." />
       ) : sum ? (
-        <KpiGrid className="xl:grid-cols-8">
+        <KpiGrid className="xl:grid-cols-4 2xl:grid-cols-8">
           <KpiCard label="Employees Payable" value={fmtNum(sum.workforce)} secondary={monthLabel(filters.wageMonth, true)} tooltip="Deployed employees on roll in the wage month with net salary payable." onClick={() => { setStatus(null); setVendor(null); setMinDelay(null) }} />
           <KpiCard
             label="Salary Paid"
