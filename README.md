@@ -23,13 +23,32 @@ Requires Node 18+ (developed on Node 24).
 
 ## Stack
 
-Vite · React 18 · TypeScript (strict) · Tailwind CSS (token-based design system, light/dark/system) ·
+Vite · React 18 · TypeScript (strict) · Tailwind CSS (TBTG token-based design system, light/dark/system) ·
 Radix primitives (shadcn-style components in `src/components/ui`) · Lucide icons · Recharts ·
 TanStack Table (server-style manual paging/sorting) · TanStack Query · Zustand (UI + global filters) ·
 React Hook Form + Zod · cmdk (Ctrl/Cmd+K palette) · sonner (toasts) · date-fns · Vitest.
 
 Vite was chosen over Next.js because the prototype is a fully client-side SPA with a simulated API;
 the service layer is shaped so a real backend can be swapped in without touching components.
+
+## Design system (TBTG)
+
+The UI follows the TimeBiz Tech Genesis (TBTG) design system, taken from the TBTG HRMS screens.
+
+| Element | Specification |
+| --- | --- |
+| Page | Warm paper `#F4F0E9`; content in a white panel with an 18 px top radius |
+| Text | Charcoal `#231F20`; muted `#655F60` |
+| Accent | Gold `#8F6B31` for primary buttons, links, the active menu item and the bar beside page titles; buttons turn charcoal on hover |
+| Borders | `#E6DFD3`; inputs `#D2C3AC` |
+| Navigation | Light sidebar with the TBTG logo (148 px, unaltered), "Search or jump to" (Ctrl+K) and the module list |
+| Tables | Gold-tint header row, white body, light rules |
+| Charts | Brand shades only: gold, charcoal, tan, warm grey |
+| Status | Muted red, amber and green, kept deliberately so failed, warning and compliant states stay readable |
+| Type | Inter |
+
+Tokens live in `src/index.css` (HSL triplets for light and a warm dark theme) and are mapped in
+`tailwind.config.ts`. The logo is `src/assets/tbtg-logo.png`.
 
 ## Architecture
 
@@ -116,4 +135,4 @@ The header **?** button shows this script in-app.
 ## Demo controls
 
 Settings › Demo controls lets you simulate API failures (to see error states) and reset local demo
-state. Theme: Light / Dark / System from the header.
+state. Theme: Light / Dark / System from the header. Search sits at the top of the sidebar (Ctrl+K).
